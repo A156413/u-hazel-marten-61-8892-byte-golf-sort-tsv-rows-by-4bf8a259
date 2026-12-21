@@ -1,0 +1,1 @@
+import{readdirSync as R,readFileSync as F,writeFileSync as W}from"fs";let{MAKEFUN_INPUT_DIR:i="/input",MAKEFUN_OUTPUT_DIR:o="/output"}=process.env,f=R(i)[0];W(o+"/"+f.slice(0,-2)+"out",F(i+"/"+f,"utf8").slice(0,-1).split("\n").map(r=>[r.split("\t")[1].replace(/\d+/g,m=>(""+BigInt(m)).padStart(99,0)),r]).sort((x,y)=>x[0]<y[0]?-1:x[0]>y[0]).map(x=>x[1]+"\n").join(""))
